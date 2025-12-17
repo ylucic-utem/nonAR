@@ -1,0 +1,530 @@
+/* =====================================================
+   AR Viewer - Model Viewer Specific Styles
+   Styles for the 3D model viewer component
+   ===================================================== */
+
+/* ----- Viewer Section ----- */
+.viewer-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+    margin-bottom: var(--space-6);
+}
+
+/* ----- Viewer Card Container ----- */
+.viewer-card {
+    position: relative;
+    flex: 1;
+    min-height: 450px;
+    background: var(--bg-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    backdrop-filter: var(--blur-md);
+    box-shadow: var(--shadow-xl), var(--shadow-glow);
+    transition: box-shadow var(--transition-base);
+}
+
+.viewer-card:hover {
+    box-shadow: var(--shadow-xl), var(--shadow-glow-accent);
+}
+
+/* ----- Model Viewer Component ----- */
+model-viewer {
+    width: 100%;
+    height: 100%;
+    min-height: 450px;
+    background: transparent;
+    --poster-color: transparent;
+    --progress-bar-color: var(--color-primary-500);
+    --progress-bar-height: 4px;
+}
+
+/* Model viewer focus state */
+model-viewer:focus {
+    outline: none;
+}
+
+model-viewer:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+}
+
+/* ----- Loading Overlay ----- */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-secondary);
+    z-index: var(--z-loading);
+    opacity: 1;
+    transition: opacity var(--transition-slow);
+    pointer-events: none;
+}
+
+.loading-overlay.hidden {
+    opacity: 0;
+}
+
+/* Loader Animation */
+.loader {
+    position: relative;
+    width: 80px;
+    height: 80px;
+}
+
+.loader-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-radius: 50%;
+}
+
+.loader-ring:nth-child(1) {
+    border-top-color: var(--color-primary-500);
+    animation: spin 1.5s linear infinite;
+}
+
+.loader-ring:nth-child(2) {
+    border-right-color: var(--color-accent-500);
+    animation: spin 2s linear infinite reverse;
+}
+
+.loader-ring:nth-child(3) {
+    border-bottom-color: var(--color-primary-400);
+    animation: spin 2.5s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-text {
+    margin-top: var(--space-6);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Loading Progress Bar */
+.loading-progress {
+    width: 200px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    margin-top: var(--space-4);
+    overflow: hidden;
+}
+
+.loading-progress-bar {
+    width: 0%;
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    transition: width var(--transition-base);
+}
+
+/* ----- AR Button ----- */
+.ar-button {
+    position: absolute;
+    bottom: var(--space-6);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-8);
+    background: var(--gradient-primary);
+    border: none;
+    border-radius: var(--radius-full);
+    color: white;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    box-shadow: var(--shadow-lg), 0 0 30px rgba(99, 102, 241, 0.4);
+    transition: transform var(--transition-bounce), box-shadow var(--transition-base);
+    z-index: 10;
+}
+
+.ar-button:hover {
+    transform: translateX(-50%) scale(1.05);
+    box-shadow: var(--shadow-xl), 0 0 50px rgba(99, 102, 241, 0.5);
+}
+
+.ar-button:active {
+    transform: translateX(-50%) scale(0.98);
+}
+
+.ar-button:focus {
+    outline: none;
+}
+
+.ar-button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+.ar-icon {
+    width: 24px;
+    height: 24px;
+}
+
+/* AR Button Pulse Animation */
+.ar-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-full);
+    background: var(--gradient-primary);
+    animation: ar-pulse 2s ease-out infinite;
+    z-index: -1;
+}
+
+@keyframes ar-pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: scale(1.3);
+        opacity: 0;
+    }
+}
+
+/* ----- Viewer Controls ----- */
+.viewer-controls {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    z-index: 10;
+}
+
+.control-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-glass);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    cursor: pointer;
+    backdrop-filter: var(--blur-sm);
+    transition: all var(--transition-fast);
+}
+
+.control-btn:hover {
+    background: var(--bg-glass-hover);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.control-btn:active {
+    transform: scale(0.95);
+}
+
+.control-btn:focus {
+    outline: none;
+}
+
+.control-btn:focus-visible {
+    outline: 2px solid var(--color-primary-500);
+    outline-offset: 2px;
+}
+
+.control-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+.control-btn.active {
+    background: var(--color-primary-600);
+    border-color: var(--color-primary-500);
+    color: white;
+}
+
+/* ----- Hotspots ----- */
+.hotspot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--color-primary-500);
+    border: 3px solid white;
+    border-radius: 50%;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.hotspot:hover {
+    transform: scale(1.1);
+    background: var(--color-primary-600);
+}
+
+.hotspot-annotation {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--space-2) var(--space-3);
+    background: var(--color-neutral-800);
+    border-radius: var(--radius-sm);
+    color: white;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-fast), visibility var(--transition-fast);
+}
+
+.hotspot:hover .hotspot-annotation {
+    opacity: 1;
+    visibility: visible;
+}
+
+.hotspot-annotation::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: var(--color-neutral-800);
+}
+
+/* ----- Error State ----- */
+.viewer-error {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    padding: var(--space-8);
+}
+
+.viewer-error-icon {
+    width: 64px;
+    height: 64px;
+    margin: 0 auto var(--space-4);
+    color: var(--color-error);
+}
+
+.viewer-error h3 {
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+}
+
+.viewer-error p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* ----- Responsive Adjustments ----- */
+@media (max-width: 768px) {
+    .viewer-section {
+        min-height: 300px;
+    }
+
+    .viewer-card {
+        min-height: 350px;
+        border-radius: var(--radius-lg);
+    }
+
+    model-viewer {
+        min-height: 350px;
+    }
+
+    .ar-button {
+        padding: var(--space-3) var(--space-6);
+        font-size: 0.875rem;
+        bottom: var(--space-4);
+    }
+
+    .ar-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    .viewer-controls {
+        top: var(--space-3);
+        right: var(--space-3);
+    }
+
+    .control-btn {
+        width: 40px;
+        height: 40px;
+    }
+
+    .control-btn svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .viewer-card {
+        min-height: 300px;
+    }
+
+    model-viewer {
+        min-height: 300px;
+    }
+
+    .ar-button {
+        padding: var(--space-3) var(--space-5);
+        font-size: 0.8125rem;
+    }
+
+    .ar-button span {
+        display: none;
+    }
+
+    .ar-button::after {
+        content: 'View in AR';
+    }
+}
+
+/* ----- Fullscreen Mode ----- */
+.viewer-card.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    z-index: 1000;
+}
+
+.viewer-card.fullscreen model-viewer {
+    min-height: 100vh;
+}
+
+.viewer-card.fullscreen .viewer-controls {
+    top: var(--space-6);
+    right: var(--space-6);
+}
+
+.viewer-card.fullscreen .ar-button {
+    bottom: var(--space-10);
+}
+
+/* ----- Drop Overlay ----- */
+.drop-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.95);
+    border: 3px dashed var(--color-primary-500);
+    border-radius: var(--radius-xl);
+    z-index: 50;
+    backdrop-filter: var(--blur-lg);
+}
+
+.drop-overlay.active {
+    display: flex;
+}
+
+.drop-content {
+    text-align: center;
+    color: var(--text-primary);
+    animation: dropBounce 0.3s ease-out;
+}
+
+@keyframes dropBounce {
+    0% {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.drop-content svg {
+    width: 64px;
+    height: 64px;
+    color: var(--color-primary-400);
+    margin-bottom: var(--space-4);
+}
+
+.drop-content h3 {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--space-2);
+}
+
+.drop-content p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+/* Upload button highlight */
+.control-btn#uploadBtn:hover {
+    background: var(--color-primary-600);
+    border-color: var(--color-primary-500);
+    color: white;
+}
+
+/* File info toast */
+.file-toast {
+    position: absolute;
+    bottom: calc(var(--space-6) + 60px);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: var(--space-3) var(--space-5);
+    background: var(--bg-glass);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    backdrop-filter: var(--blur-md);
+    z-index: 20;
+    opacity: 0;
+    transition: opacity var(--transition-base);
+    pointer-events: none;
+}
+
+.file-toast.show {
+    opacity: 1;
+}

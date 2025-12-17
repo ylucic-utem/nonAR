@@ -1,0 +1,38 @@
+<svg width="800" height="600" viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <rect width="800" height="600" fill="#0F172A"/>
+    
+    <!-- Background gradient -->
+    <ellipse cx="400" cy="200" rx="400" ry="200" fill="url(#bg-glow)" opacity="0.3"/>
+    
+    <!-- Grid pattern -->
+    <pattern id="grid" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="1"/>
+    </pattern>
+    <rect width="800" height="600" fill="url(#grid)"/>
+    
+    <!-- 3D Cube Icon -->
+    <g transform="translate(340, 220)">
+        <path d="M60 0L120 35V105L60 140L0 105V35L60 0Z" fill="url(#cube-gradient)" opacity="0.9"/>
+        <path d="M60 0L120 35V105L60 140L0 105V35L60 0Z" stroke="#6366F1" stroke-width="2" fill="none"/>
+        <path d="M60 70L0 35M60 70L120 35M60 70V140" stroke="#A5B4FC" stroke-width="2" opacity="0.5"/>
+    </g>
+    
+    <!-- Loading text -->
+    <text x="400" y="400" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="18">
+        Loading 3D Model...
+    </text>
+    
+    <!-- Progress bar outline -->
+    <rect x="300" y="430" width="200" height="6" rx="3" fill="#1E293B"/>
+    
+    <defs>
+        <linearGradient id="bg-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6366F1" stop-opacity="0.5"/>
+            <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="cube-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#6366F1"/>
+            <stop offset="100%" stop-color="#4F46E5"/>
+        </linearGradient>
+    </defs>
+</svg>
