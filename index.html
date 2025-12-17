@@ -79,10 +79,11 @@
                 </div>
 
                 <!-- Model Viewer Component -->
-                <model-viewer id="modelViewer" src="models/glb/glb.glb" poster="assets/images/poster-placeholder.png"
-                    alt="Vista previa del modelo 3D" ar ar-modes="quick-look webxr scene-viewer" ar-scale="auto"
-                    camera-controls auto-rotate rotation-per-second="30deg" interaction-prompt="auto"
-                    shadow-intensity="1" shadow-softness="0.5" exposure="1" environment-image="neutral" loading="eager">
+                <model-viewer id="modelViewer" src="3d/LEON8.glb" ios-src="3d/LEON88.usdz"
+                    poster="assets/images/poster-placeholder.png" alt="Vista previa del modelo 3D" ar
+                    ar-modes="quick-look webxr scene-viewer" ar-scale="auto" camera-controls auto-rotate
+                    rotation-per-second="30deg" interaction-prompt="auto" shadow-intensity="1" shadow-softness="0.5"
+                    exposure="1" environment-image="neutral" loading="eager">
                     <!-- AR Button (iOS Quick Look) -->
                     <button slot="ar-button" class="ar-button" id="arButton">
                         <svg class="ar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

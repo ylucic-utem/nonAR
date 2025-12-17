@@ -11,15 +11,15 @@ services:
         destination: /index.html
     headers:
       # USDZ MIME type for iOS AR Quick Look
-      - path: "/*.usdz"
+      - path: "**/*.usdz"
         name: Content-Type
         value: model/vnd.usdz+zip
       # GLB MIME type
-      - path: "/*.glb"
+      - path: "**/*.glb"
         name: Content-Type
         value: model/gltf-binary
       # GLTF MIME type
-      - path: "/*.gltf"
+      - path: "**/*.gltf"
         name: Content-Type
         value: model/gltf+json
       # CORS headers for model files
@@ -27,6 +27,10 @@ services:
         name: Access-Control-Allow-Origin
         value: "*"
       - path: /3d/*
+        name: Access-Control-Allow-Origin
+        value: "*"
+      # CORS headers specifically for USDZ files (iOS AR Quick Look)
+      - path: "**/*.usdz"
         name: Access-Control-Allow-Origin
         value: "*"
       # Cache static assets (1 year)
