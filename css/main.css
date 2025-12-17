@@ -1,90 +1,76 @@
 /* =====================================================
    AR Viewer - Main Stylesheet
-   Premium Modern Design with Glassmorphism Effects
+   Flat Minimal Design inspired by non.cl
+   Clean, light with subtle warm gradient backgrounds
    ===================================================== */
 
 /* ----- CSS Custom Properties (Design Tokens) ----- */
 :root {
-    /* Primary Colors - Deep Purple/Indigo Palette */
-    --color-primary-50: #EEF2FF;
-    --color-primary-100: #E0E7FF;
-    --color-primary-200: #C7D2FE;
-    --color-primary-300: #A5B4FC;
-    --color-primary-400: #818CF8;
-    --color-primary-500: #6366F1;
-    --color-primary-600: #4F46E5;
-    --color-primary-700: #4338CA;
-    --color-primary-800: #3730A3;
-    --color-primary-900: #312E81;
-    
-    /* Accent Colors - Violet/Purple */
-    --color-accent-400: #A78BFA;
-    --color-accent-500: #8B5CF6;
-    --color-accent-600: #7C3AED;
-    
-    /* Neutral Colors - Cool Gray */
-    --color-neutral-50: #F8FAFC;
-    --color-neutral-100: #F1F5F9;
-    --color-neutral-200: #E2E8F0;
-    --color-neutral-300: #CBD5E1;
-    --color-neutral-400: #94A3B8;
-    --color-neutral-500: #64748B;
-    --color-neutral-600: #475569;
-    --color-neutral-700: #334155;
-    --color-neutral-800: #1E293B;
-    --color-neutral-900: #0F172A;
-    --color-neutral-950: #020617;
-    
+    /* Primary Colors - Warm Palette */
+    --color-purple: #5C3F9E;
+    --color-magenta: #9B3F78;
+    --color-orange: #E5794A;
+    --color-yellow: #ECBE44;
+    --color-pink: #D65D7A;
+
+    /* Neutral Colors */
+    --color-white: #FFFFFF;
+    --color-off-white: #FAFAFA;
+    --color-light-gray: #F5F5F5;
+    --color-gray-100: #E5E5E5;
+    --color-gray-200: #CCCCCC;
+    --color-gray-300: #999999;
+    --color-gray-500: #666666;
+    --color-gray-700: #404040;
+    --color-gray-900: #1A1A1A;
+    --color-black: #000000;
+
     /* Semantic Colors */
-    --color-success: #10B981;
+    --color-success: #22C55E;
     --color-warning: #F59E0B;
     --color-error: #EF4444;
     --color-info: #3B82F6;
-    
-    /* Background Colors */
-    --bg-primary: var(--color-neutral-950);
-    --bg-secondary: var(--color-neutral-900);
-    --bg-card: rgba(30, 41, 59, 0.7);
-    --bg-glass: rgba(255, 255, 255, 0.05);
-    --bg-glass-hover: rgba(255, 255, 255, 0.1);
-    
+
+    /* Background */
+    --bg-primary: var(--color-white);
+    --bg-secondary: var(--color-off-white);
+    --bg-gradient-start: #5C3F9E;
+    --bg-gradient-mid-1: #9B3F78;
+    --bg-gradient-mid-2: #E5794A;
+    --bg-gradient-end: #F7CE54;
+
     /* Text Colors */
-    --text-primary: #FFFFFF;
-    --text-secondary: var(--color-neutral-300);
-    --text-muted: var(--color-neutral-500);
-    
-    /* Gradients */
-    --gradient-primary: linear-gradient(135deg, var(--color-primary-500) 0%, var(--color-accent-500) 100%);
-    --gradient-background: linear-gradient(180deg, var(--color-neutral-950) 0%, var(--color-neutral-900) 50%, #150B2E 100%);
-    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.05) 100%);
-    
-    /* Shadows */
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
-    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
-    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
-    --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.3);
-    --shadow-glow-accent: 0 0 60px rgba(139, 92, 246, 0.4);
-    
+    --text-primary: var(--color-black);
+    --text-secondary: var(--color-gray-500);
+    --text-muted: var(--color-gray-300);
+    --text-on-gradient: var(--color-white);
+
+    /* Subtle Gradient (softer version for backgrounds) */
+    --gradient-soft: linear-gradient(135deg,
+            rgba(92, 63, 158, 0.6) 0%,
+            rgba(155, 63, 120, 0.5) 25%,
+            rgba(229, 121, 74, 0.4) 50%,
+            rgba(236, 190, 68, 0.3) 75%,
+            rgba(247, 206, 84, 0.2) 100%);
+
     /* Border Radius */
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 24px;
-    --radius-2xl: 32px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-2xl: 24px;
     --radius-full: 9999px;
-    
-    /* Blur */
-    --blur-sm: blur(8px);
-    --blur-md: blur(16px);
-    --blur-lg: blur(24px);
-    
+
+    /* Shadows - very subtle for flat design */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 4px 16px rgba(0, 0, 0, 0.08);
+
     /* Transitions */
     --transition-fast: 150ms ease;
     --transition-base: 250ms ease;
     --transition-slow: 350ms ease;
-    --transition-bounce: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
-    
+
     /* Spacing */
     --space-1: 4px;
     --space-2: 8px;
@@ -96,7 +82,9 @@
     --space-10: 40px;
     --space-12: 48px;
     --space-16: 64px;
-    
+    --space-20: 80px;
+    --space-24: 96px;
+
     /* Typography */
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-weight-light: 300;
@@ -104,8 +92,7 @@
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
-    --font-weight-extrabold: 800;
-    
+
     /* Z-Index Scale */
     --z-base: 1;
     --z-header: 100;
@@ -115,7 +102,9 @@
 }
 
 /* ----- Reset & Base Styles ----- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -139,35 +128,49 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
-/* ----- Background Effects ----- */
+/* ----- Animated Gradient Background ----- */
 .background-gradient {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: var(--gradient-background);
     z-index: -2;
+    background: linear-gradient(135deg,
+            rgba(92, 63, 158, 0.15) 0%,
+            rgba(155, 63, 120, 0.12) 20%,
+            rgba(229, 121, 74, 0.10) 40%,
+            rgba(236, 190, 68, 0.08) 60%,
+            rgba(247, 206, 84, 0.05) 80%,
+            rgba(255, 255, 255, 0.9) 100%);
+    animation: gradientShift 20s ease infinite;
+    background-size: 200% 200%;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
 }
 
 .background-pattern {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.15), transparent),
-        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(139, 92, 246, 0.1), transparent),
-        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239C92AC' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    z-index: -1;
+    display: none;
+    /* Keeping it minimal */
 }
 
 /* ----- Main Container ----- */
 .app-container {
-    max-width: 1200px;
+    max-width: 1000px;
     margin: 0 auto;
-    padding: var(--space-4);
+    padding: var(--space-6);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -176,7 +179,7 @@ body {
 /* ----- Header ----- */
 .header {
     padding: var(--space-4) 0;
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-8);
 }
 
 .header-content {
@@ -194,8 +197,8 @@ body {
 }
 
 .logo-icon {
-    width: 48px;
-    height: 48px;
+    width: 40px;
+    height: 40px;
     flex-shrink: 0;
 }
 
@@ -204,22 +207,29 @@ body {
     height: 100%;
 }
 
+/* Override logo gradient to match new palette */
+.logo-icon svg rect {
+    fill: var(--color-black);
+}
+
 .logo-text {
     display: flex;
     flex-direction: column;
 }
 
 .logo-title {
-    font-size: 1.5rem;
-    font-weight: var(--font-weight-bold);
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-semibold);
     color: var(--text-primary);
     line-height: 1.2;
+    letter-spacing: -0.02em;
 }
 
 .logo-subtitle {
-    font-size: 0.875rem;
-    color: var(--text-muted);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
     font-weight: var(--font-weight-normal);
+    letter-spacing: 0.02em;
 }
 
 .header-badge {
@@ -227,104 +237,111 @@ body {
     align-items: center;
     gap: var(--space-2);
     padding: var(--space-2) var(--space-4);
-    background: var(--bg-glass);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: transparent;
+    border: 1px solid var(--color-gray-200);
     border-radius: var(--radius-full);
-    font-size: 0.875rem;
-    color: var(--color-success);
-    backdrop-filter: var(--blur-sm);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    transition: all var(--transition-base);
+}
+
+.header-badge:hover {
+    border-color: var(--color-gray-300);
 }
 
 .badge-dot {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
     background: var(--color-success);
     border-radius: 50%;
     animation: pulse 2s infinite;
 }
 
 @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(1.2); }
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
 }
 
 /* ----- Section Titles ----- */
 .section-title {
-    font-size: 1.25rem;
-    font-weight: var(--font-weight-semibold);
+    font-size: 1rem;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-8);
     text-align: center;
+    letter-spacing: 0.02em;
 }
 
 /* ----- Instructions Section ----- */
 .instructions-section {
-    padding: var(--space-8) 0;
+    padding: var(--space-12) 0;
 }
 
 .instructions-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--space-6);
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-8);
 }
 
 .instruction-card {
     position: relative;
-    background: var(--bg-glass);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius-lg);
     padding: var(--space-6);
     text-align: center;
-    backdrop-filter: var(--blur-md);
-    transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
+    transition: transform var(--transition-base);
 }
 
 .instruction-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(99, 102, 241, 0.3);
-    box-shadow: var(--shadow-glow);
+    transform: translateY(-2px);
 }
 
 .instruction-number {
     position: absolute;
-    top: -12px;
+    top: 0;
     left: 50%;
     transform: translateX(-50%);
-    width: 28px;
-    height: 28px;
-    background: var(--gradient-primary);
+    width: 24px;
+    height: 24px;
+    background: var(--color-black);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.875rem;
-    font-weight: var(--font-weight-bold);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-medium);
     color: white;
 }
 
 .instruction-icon {
-    width: 48px;
-    height: 48px;
-    margin: var(--space-4) auto;
-    color: var(--color-primary-400);
+    width: 40px;
+    height: 40px;
+    margin: var(--space-6) auto var(--space-4);
+    color: var(--text-primary);
 }
 
 .instruction-icon svg {
     width: 100%;
     height: 100%;
+    stroke-width: 1.5;
 }
 
 .instruction-card h3 {
-    font-size: 1.125rem;
-    font-weight: var(--font-weight-semibold);
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
     margin-bottom: var(--space-2);
 }
 
 .instruction-card p {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     color: var(--text-secondary);
-    line-height: 1.5;
+    line-height: 1.6;
 }
 
 /* ----- Device Notice ----- */
@@ -333,8 +350,8 @@ body {
     align-items: flex-start;
     gap: var(--space-4);
     padding: var(--space-5);
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.3);
+    background: rgba(59, 130, 246, 0.05);
+    border: 1px solid rgba(59, 130, 246, 0.2);
     border-radius: var(--radius-md);
     margin: var(--space-6) 0;
 }
@@ -344,8 +361,8 @@ body {
 }
 
 .notice-icon {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
     color: var(--color-info);
     flex-shrink: 0;
 }
@@ -356,14 +373,14 @@ body {
 }
 
 .notice-content h4 {
-    font-size: 1rem;
-    font-weight: var(--font-weight-semibold);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium);
     color: var(--text-primary);
     margin-bottom: var(--space-1);
 }
 
 .notice-content p {
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
     color: var(--text-secondary);
     line-height: 1.5;
 }
@@ -371,29 +388,38 @@ body {
 /* ----- Footer ----- */
 .footer {
     margin-top: auto;
-    padding: var(--space-8) 0 var(--space-4);
+    padding: var(--space-12) 0 var(--space-6);
     text-align: center;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    border-top: 1px solid var(--color-gray-100);
 }
 
 .footer p {
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     color: var(--text-muted);
 }
 
 .footer a {
-    color: var(--color-primary-400);
-    text-decoration: none;
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
     transition: color var(--transition-fast);
 }
 
 .footer a:hover {
-    color: var(--color-primary-300);
+    color: var(--text-primary);
 }
 
 .footer-copyright {
     margin-top: var(--space-2);
-    font-size: 0.75rem;
+    font-size: 0.6875rem;
+}
+
+.footer-credit {
+    margin-top: var(--space-3);
+    font-size: 0.625rem;
+    color: var(--text-muted);
+    opacity: 0.7;
+    letter-spacing: 0.03em;
 }
 
 /* ----- Utility Classes ----- */
@@ -409,47 +435,112 @@ body {
     border: 0;
 }
 
-.text-gradient {
-    background: var(--gradient-primary);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+/* ----- Responsive Design ----- */
+
+/* Tablet (iPad) */
+@media (max-width: 1024px) {
+    .app-container {
+        padding: var(--space-5);
+    }
+
+    .instructions-grid {
+        gap: var(--space-6);
+    }
 }
 
-/* ----- Responsive Design ----- */
+/* Mobile (iPhone) */
 @media (max-width: 768px) {
+    :root {
+        font-size: 15px;
+    }
+
+    .app-container {
+        padding: var(--space-4);
+    }
+
+    .header-content {
+        justify-content: space-between;
+    }
+
+    .header-badge {
+        padding: var(--space-1) var(--space-3);
+        font-size: 0.6875rem;
+    }
+
+    .logo-title {
+        font-size: 1.125rem;
+    }
+
+    .logo-subtitle {
+        font-size: 0.6875rem;
+    }
+
+    .section-title {
+        font-size: 0.9375rem;
+        margin-bottom: var(--space-6);
+    }
+
+    .instructions-section {
+        padding: var(--space-8) 0;
+    }
+
+    .instructions-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-6);
+    }
+
+    .instruction-card {
+        padding: var(--space-5);
+    }
+}
+
+/* Small Mobile (iPhone SE, older iPhones) */
+@media (max-width: 375px) {
+    :root {
+        font-size: 14px;
+    }
+
     .app-container {
         padding: var(--space-3);
     }
-    
-    .header-content {
-        justify-content: center;
+
+    .logo-icon {
+        width: 32px;
+        height: 32px;
     }
-    
+
     .header-badge {
         display: none;
     }
-    
-    .logo-title {
-        font-size: 1.25rem;
-    }
-    
-    .section-title {
-        font-size: 1.125rem;
-    }
-    
+}
+
+/* Landscape mode for mobile */
+@media (max-width: 896px) and (orientation: landscape) {
     .instructions-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--space-4);
+    }
+
+    .instruction-card {
+        padding: var(--space-4);
     }
 }
 
-@media (max-width: 480px) {
-    html {
-        font-size: 14px;
+/* iPad Pro and larger tablets */
+@media (min-width: 1024px) and (max-width: 1366px) {
+    .app-container {
+        max-width: 900px;
     }
-    
-    .logo-icon {
-        width: 40px;
-        height: 40px;
+}
+
+/* Safe area insets for notched iPhones */
+@supports (padding: env(safe-area-inset-bottom)) {
+    .footer {
+        padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+    }
+
+    .app-container {
+        padding-left: calc(var(--space-4) + env(safe-area-inset-left));
+        padding-right: calc(var(--space-4) + env(safe-area-inset-right));
     }
 }

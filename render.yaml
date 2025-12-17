@@ -1,9 +1,14 @@
 services:
   - type: web
     name: ar-viewer
-    env: static
+    runtime: static
     buildCommand: ""
     staticPublishPath: .
+    routes:
+      # Redirect root to index.html
+      - type: rewrite
+        source: /
+        destination: /index.html
     headers:
       # USDZ MIME type for iOS AR Quick Look
       - path: "/*.usdz"
@@ -21,11 +26,24 @@ services:
       - path: /models/*
         name: Access-Control-Allow-Origin
         value: "*"
-      # Cache static assets
+      - path: /3d/*
+        name: Access-Control-Allow-Origin
+        value: "*"
+      # Cache static assets (1 year)
       - path: /assets/*
         name: Cache-Control
         value: public, max-age=31536000
-      # Cache model files
+      # Cache CSS/JS files (1 week)
+      - path: /css/*
+        name: Cache-Control
+        value: public, max-age=604800
+      - path: /js/*
+        name: Cache-Control
+        value: public, max-age=604800
+      # Cache model files (1 day)
       - path: /models/*
+        name: Cache-Control
+        value: public, max-age=86400
+      - path: /3d/*
         name: Cache-Control
         value: public, max-age=86400

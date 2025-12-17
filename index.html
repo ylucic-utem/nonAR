@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -8,18 +8,19 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
     <!-- SEO Meta Tags -->
-    <title>AR Viewer | View 3D Models in Your Space</title>
+    <title>non Visor AR | Visualiza Modelos 3D en tu Espacio</title>
     <meta name="description"
-        content="Experience 3D models in augmented reality. View furniture, products, and architectural designs in your actual space using your iPhone.">
-    <meta name="keywords" content="AR, augmented reality, 3D viewer, USDZ, Quick Look, 3D models">
+        content="Experimenta modelos 3D en realidad aumentada. Visualiza muebles, productos y diseños arquitectónicos en tu espacio real usando tu iPhone.">
+    <meta name="keywords" content="AR, realidad aumentada, visor 3D, USDZ, Quick Look, modelos 3D, non, diseño">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="AR Viewer | View 3D Models in Your Space">
-    <meta property="og:description" content="Experience 3D models in augmented reality right from your iPhone.">
+    <meta property="og:title" content="non Visor AR | Visualiza Modelos 3D en tu Espacio">
+    <meta property="og:description"
+        content="Experimenta modelos 3D en realidad aumentada directamente desde tu iPhone.">
     <meta property="og:type" content="website">
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="icon" type="image/webp" href="3d/non_logo_web.webp">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,26 +48,16 @@
             <div class="header-content">
                 <div class="logo">
                     <div class="logo-icon">
-                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="40" height="40" rx="10" fill="url(#logo-gradient)" />
-                            <path d="M20 8L30 14V26L20 32L10 26V14L20 8Z" stroke="white" stroke-width="2" fill="none" />
-                            <circle cx="20" cy="20" r="4" fill="white" />
-                            <defs>
-                                <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40">
-                                    <stop offset="0%" stop-color="#6366F1" />
-                                    <stop offset="100%" stop-color="#8B5CF6" />
-                                </linearGradient>
-                            </defs>
-                        </svg>
+                        <img src="3d/non_logo_web.webp" alt="non logo" style="width: 40px; height: auto;">
                     </div>
                     <div class="logo-text">
-                        <span class="logo-title">AR Viewer</span>
-                        <span class="logo-subtitle">View in Your Space</span>
+                        <span class="logo-title">Visor AR</span>
+                        <span class="logo-subtitle">Visualiza en tu espacio</span>
                     </div>
                 </div>
                 <div class="header-badge">
                     <span class="badge-dot"></span>
-                    <span>iOS AR Ready</span>
+                    <span>iOS AR Listo</span>
                 </div>
             </div>
         </header>
@@ -81,7 +72,7 @@
                         <div class="loader-ring"></div>
                         <div class="loader-ring"></div>
                     </div>
-                    <p class="loading-text">Loading 3D Model...</p>
+                    <p class="loading-text">Cargando modelo 3D...</p>
                     <div class="loading-progress">
                         <div class="loading-progress-bar" id="progressBar"></div>
                     </div>
@@ -89,9 +80,9 @@
 
                 <!-- Model Viewer Component -->
                 <model-viewer id="modelViewer" src="models/glb/glb.glb" poster="assets/images/poster-placeholder.png"
-                    alt="3D Model Preview" ar ar-modes="quick-look webxr scene-viewer" ar-scale="auto" camera-controls
-                    auto-rotate rotation-per-second="30deg" interaction-prompt="auto" shadow-intensity="1"
-                    shadow-softness="0.5" exposure="1" environment-image="neutral" loading="eager">
+                    alt="Vista previa del modelo 3D" ar ar-modes="quick-look webxr scene-viewer" ar-scale="auto"
+                    camera-controls auto-rotate rotation-per-second="30deg" interaction-prompt="auto"
+                    shadow-intensity="1" shadow-softness="0.5" exposure="1" environment-image="neutral" loading="eager">
                     <!-- AR Button (iOS Quick Look) -->
                     <button slot="ar-button" class="ar-button" id="arButton">
                         <svg class="ar-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -100,38 +91,38 @@
                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                             <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
                         </svg>
-                        <span>View in Your Space</span>
+                        <span>Ver en tu espacio</span>
                     </button>
 
                     <!-- Hotspot Example (optional) -->
                     <!-- <button class="hotspot" slot="hotspot-1" data-position="0m 0.75m 0m" data-normal="0m 1m 0m">
-                        <div class="hotspot-annotation">Feature Point</div>
+                        <div class="hotspot-annotation">Punto destacado</div>
                     </button> -->
                 </model-viewer>
 
                 <!-- Viewer Controls Overlay -->
                 <div class="viewer-controls">
-                    <button class="control-btn" id="uploadBtn" title="Upload 3D Model">
+                    <button class="control-btn" id="uploadBtn" title="Subir modelo 3D">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4" />
                             <polyline points="17,8 12,3 7,8" />
                             <line x1="12" y1="3" x2="12" y2="15" />
                         </svg>
                     </button>
-                    <button class="control-btn" id="rotateBtn" title="Toggle Auto-Rotate">
+                    <button class="control-btn" id="rotateBtn" title="Activar/Desactivar rotación">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path d="M21 12a9 9 0 11-4.219-7.619" />
                             <path d="M21 3v5h-5" />
                         </svg>
                     </button>
-                    <button class="control-btn" id="resetBtn" title="Reset View">
+                    <button class="control-btn" id="resetBtn" title="Reiniciar vista">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <circle cx="12" cy="12" r="3" />
                             <path
                                 d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
                         </svg>
                     </button>
-                    <button class="control-btn" id="fullscreenBtn" title="Fullscreen">
+                    <button class="control-btn" id="fullscreenBtn" title="Pantalla completa">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                             <path
                                 d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3" />
@@ -150,8 +141,8 @@
                             <polyline points="17,8 12,3 7,8" />
                             <line x1="12" y1="3" x2="12" y2="15" />
                         </svg>
-                        <h3>Drop your 3D model here</h3>
-                        <p>Supports GLB, GLTF, and USDZ files</p>
+                        <h3>Arrastra tu modelo 3D aquí</h3>
+                        <p>Compatible con archivos GLB, GLTF y USDZ</p>
                     </div>
                 </div>
             </div>
@@ -159,7 +150,7 @@
 
         <!-- Instructions Section -->
         <section class="instructions-section">
-            <h2 class="section-title">How to View in AR</h2>
+            <h2 class="section-title">Cómo ver en AR</h2>
             <div class="instructions-grid">
                 <div class="instruction-card">
                     <div class="instruction-number">1</div>
@@ -169,8 +160,8 @@
                             <line x1="12" y1="18" x2="12" y2="18" />
                         </svg>
                     </div>
-                    <h3>Open in Safari</h3>
-                    <p>Use Safari on your iPhone or iPad for the best AR experience</p>
+                    <h3>Abre en Safari</h3>
+                    <p>Usa Safari en tu iPhone o iPad para la mejor experiencia AR</p>
                 </div>
                 <div class="instruction-card">
                     <div class="instruction-number">2</div>
@@ -180,8 +171,8 @@
                                 d="M21 7.5V6C21 4.34315 19.6569 3 18 3H16.5M21 16.5V18C21 19.6569 19.6569 21 18 21H16.5M7.5 21H6C4.34315 21 3 19.6569 3 18V16.5M3 7.5V6C3 4.34315 4.34315 3 6 3H7.5" />
                         </svg>
                     </div>
-                    <h3>Tap "View in Your Space"</h3>
-                    <p>Click the AR button to launch the immersive experience</p>
+                    <h3>Toca "Ver en tu espacio"</h3>
+                    <p>Presiona el botón AR para iniciar la experiencia inmersiva</p>
                 </div>
                 <div class="instruction-card">
                     <div class="instruction-number">3</div>
@@ -191,8 +182,8 @@
                             <polygon points="10,8 16,12 10,16" />
                         </svg>
                     </div>
-                    <h3>Place & Explore</h3>
-                    <p>Tap to place the model, then walk around to view from any angle</p>
+                    <h3>Ubica y Explora</h3>
+                    <p>Toca para ubicar el modelo, luego camina alrededor para verlo desde cualquier ángulo</p>
                 </div>
             </div>
         </section>
@@ -207,17 +198,18 @@
                 </svg>
             </div>
             <div class="notice-content">
-                <h4>AR Requires iPhone or iPad</h4>
-                <p>Open this page on an iOS device with Safari to experience AR. You can still preview the 3D model on
-                    this device.</p>
+                <h4>AR requiere iPhone o iPad</h4>
+                <p>Abre esta página en un dispositivo iOS con Safari para experimentar AR. Aún puedes previsualizar el
+                    modelo 3D en este dispositivo.</p>
             </div>
         </div>
 
         <!-- Footer -->
         <footer class="footer">
-            <p>Powered by <a href="https://modelviewer.dev/" target="_blank" rel="noopener">Model Viewer</a> & Apple AR
+            <p>Tecnología <a href="https://modelviewer.dev/" target="_blank" rel="noopener">Model Viewer</a> & Apple AR
                 Quick Look</p>
-            <p class="footer-copyright">© 2025 AR Viewer</p>
+            <p class="footer-copyright">© 2025 non Visor AR</p>
+            <p class="footer-credit">made by @ylucic</p>
         </footer>
     </main>
 

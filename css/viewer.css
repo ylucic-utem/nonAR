@@ -1,6 +1,6 @@
 /* =====================================================
    AR Viewer - Model Viewer Specific Styles
-   Styles for the 3D model viewer component
+   Flat Minimal Design - Matching non.cl aesthetic
    ===================================================== */
 
 /* ----- Viewer Section ----- */
@@ -9,36 +9,39 @@
     display: flex;
     flex-direction: column;
     min-height: 400px;
-    margin-bottom: var(--space-6);
+    margin-bottom: var(--space-8);
 }
 
 /* ----- Viewer Card Container ----- */
 .viewer-card {
     position: relative;
     flex: 1;
-    min-height: 450px;
-    background: var(--bg-card);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    min-height: 500px;
+    background: linear-gradient(135deg,
+            rgba(92, 63, 158, 0.9) 0%,
+            rgba(155, 63, 120, 0.85) 25%,
+            rgba(229, 121, 74, 0.8) 50%,
+            rgba(236, 190, 68, 0.75) 75%,
+            rgba(247, 206, 84, 0.7) 100%);
     border-radius: var(--radius-xl);
     overflow: hidden;
-    backdrop-filter: var(--blur-md);
-    box-shadow: var(--shadow-xl), var(--shadow-glow);
+    box-shadow: var(--shadow-lg);
     transition: box-shadow var(--transition-base);
 }
 
 .viewer-card:hover {
-    box-shadow: var(--shadow-xl), var(--shadow-glow-accent);
+    box-shadow: var(--shadow-lg);
 }
 
 /* ----- Model Viewer Component ----- */
 model-viewer {
     width: 100%;
     height: 100%;
-    min-height: 450px;
+    min-height: 500px;
     background: transparent;
     --poster-color: transparent;
-    --progress-bar-color: var(--color-primary-500);
-    --progress-bar-height: 4px;
+    --progress-bar-color: var(--color-white);
+    --progress-bar-height: 3px;
 }
 
 /* Model viewer focus state */
@@ -47,7 +50,7 @@ model-viewer:focus {
 }
 
 model-viewer:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--color-white);
     outline-offset: 2px;
 }
 
@@ -62,7 +65,12 @@ model-viewer:focus-visible {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: var(--bg-secondary);
+    background: linear-gradient(135deg,
+            rgba(92, 63, 158, 0.95) 0%,
+            rgba(155, 63, 120, 0.9) 25%,
+            rgba(229, 121, 74, 0.85) 50%,
+            rgba(236, 190, 68, 0.8) 75%,
+            rgba(247, 206, 84, 0.75) 100%);
     z-index: var(--z-loading);
     opacity: 1;
     transition: opacity var(--transition-slow);
@@ -73,11 +81,11 @@ model-viewer:focus-visible {
     opacity: 0;
 }
 
-/* Loader Animation */
+/* Loader Animation - Minimal style */
 .loader {
     position: relative;
-    width: 80px;
-    height: 80px;
+    width: 48px;
+    height: 48px;
 }
 
 .loader-ring {
@@ -86,23 +94,23 @@ model-viewer:focus-visible {
     left: 0;
     width: 100%;
     height: 100%;
-    border: 3px solid transparent;
+    border: 2px solid transparent;
     border-radius: 50%;
 }
 
 .loader-ring:nth-child(1) {
-    border-top-color: var(--color-primary-500);
-    animation: spin 1.5s linear infinite;
+    border-top-color: rgba(255, 255, 255, 0.9);
+    animation: spin 1.2s linear infinite;
 }
 
 .loader-ring:nth-child(2) {
-    border-right-color: var(--color-accent-500);
-    animation: spin 2s linear infinite reverse;
+    border-right-color: rgba(255, 255, 255, 0.6);
+    animation: spin 1.8s linear infinite reverse;
 }
 
 .loader-ring:nth-child(3) {
-    border-bottom-color: var(--color-primary-400);
-    animation: spin 2.5s linear infinite;
+    border-bottom-color: rgba(255, 255, 255, 0.3);
+    animation: spin 2.4s linear infinite;
 }
 
 @keyframes spin {
@@ -116,17 +124,18 @@ model-viewer:focus-visible {
 }
 
 .loading-text {
-    margin-top: var(--space-6);
-    font-size: 0.875rem;
-    color: var(--text-secondary);
-    font-weight: var(--font-weight-medium);
+    margin-top: var(--space-5);
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: var(--font-weight-normal);
+    letter-spacing: 0.02em;
 }
 
 /* Loading Progress Bar */
 .loading-progress {
-    width: 200px;
-    height: 4px;
-    background: rgba(255, 255, 255, 0.1);
+    width: 180px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.2);
     border-radius: var(--radius-full);
     margin-top: var(--space-4);
     overflow: hidden;
@@ -135,7 +144,7 @@ model-viewer:focus-visible {
 .loading-progress-bar {
     width: 0%;
     height: 100%;
-    background: var(--gradient-primary);
+    background: rgba(255, 255, 255, 0.9);
     border-radius: var(--radius-full);
     transition: width var(--transition-base);
 }
@@ -150,22 +159,22 @@ model-viewer:focus-visible {
     align-items: center;
     gap: var(--space-3);
     padding: var(--space-4) var(--space-8);
-    background: var(--gradient-primary);
+    background: var(--color-black);
     border: none;
     border-radius: var(--radius-full);
     color: white;
     font-family: var(--font-sans);
-    font-size: 1rem;
-    font-weight: var(--font-weight-semibold);
+    font-size: 0.9375rem;
+    font-weight: var(--font-weight-medium);
     cursor: pointer;
-    box-shadow: var(--shadow-lg), 0 0 30px rgba(99, 102, 241, 0.4);
-    transition: transform var(--transition-bounce), box-shadow var(--transition-base);
+    transition: transform var(--transition-base), background var(--transition-base);
     z-index: 10;
+    letter-spacing: 0.02em;
 }
 
 .ar-button:hover {
-    transform: translateX(-50%) scale(1.05);
-    box-shadow: var(--shadow-xl), 0 0 50px rgba(99, 102, 241, 0.5);
+    transform: translateX(-50%) scale(1.02);
+    background: var(--color-gray-900);
 }
 
 .ar-button:active {
@@ -177,39 +186,18 @@ model-viewer:focus-visible {
 }
 
 .ar-button:focus-visible {
-    outline: 3px solid white;
+    outline: 2px solid white;
     outline-offset: 3px;
 }
 
 .ar-icon {
-    width: 24px;
-    height: 24px;
+    width: 20px;
+    height: 20px;
 }
 
-/* AR Button Pulse Animation */
+/* Remove the pulse animation for cleaner look */
 .ar-button::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border-radius: var(--radius-full);
-    background: var(--gradient-primary);
-    animation: ar-pulse 2s ease-out infinite;
-    z-index: -1;
-}
-
-@keyframes ar-pulse {
-    0% {
-        transform: scale(1);
-        opacity: 0.5;
-    }
-
-    100% {
-        transform: scale(1.3);
-        opacity: 0;
-    }
+    display: none;
 }
 
 /* ----- Viewer Controls ----- */
@@ -224,24 +212,22 @@ model-viewer:focus-visible {
 }
 
 .control-btn {
-    width: 44px;
-    height: 44px;
+    width: 40px;
+    height: 40px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--bg-glass);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
     border-radius: var(--radius-md);
-    color: var(--text-secondary);
+    color: var(--color-gray-700);
     cursor: pointer;
-    backdrop-filter: var(--blur-sm);
     transition: all var(--transition-fast);
 }
 
 .control-btn:hover {
-    background: var(--bg-glass-hover);
-    color: var(--text-primary);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: var(--color-white);
+    color: var(--color-black);
 }
 
 .control-btn:active {
@@ -253,18 +239,17 @@ model-viewer:focus-visible {
 }
 
 .control-btn:focus-visible {
-    outline: 2px solid var(--color-primary-500);
+    outline: 2px solid var(--color-black);
     outline-offset: 2px;
 }
 
 .control-btn svg {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
 }
 
 .control-btn.active {
-    background: var(--color-primary-600);
-    border-color: var(--color-primary-500);
+    background: var(--color-black);
     color: white;
 }
 
@@ -274,35 +259,33 @@ model-viewer:focus-visible {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
-    background: var(--color-primary-500);
-    border: 3px solid white;
+    width: 28px;
+    height: 28px;
+    background: var(--color-black);
+    border: 2px solid white;
     border-radius: 50%;
     color: white;
-    font-size: 0.75rem;
-    font-weight: var(--font-weight-bold);
+    font-size: 0.6875rem;
+    font-weight: var(--font-weight-medium);
     cursor: pointer;
-    box-shadow: var(--shadow-md);
-    transition: transform var(--transition-fast), background var(--transition-fast);
+    transition: transform var(--transition-fast);
 }
 
 .hotspot:hover {
     transform: scale(1.1);
-    background: var(--color-primary-600);
 }
 
 .hotspot-annotation {
     position: absolute;
-    bottom: calc(100% + 10px);
+    bottom: calc(100% + 8px);
     left: 50%;
     transform: translateX(-50%);
     padding: var(--space-2) var(--space-3);
-    background: var(--color-neutral-800);
+    background: var(--color-black);
     border-radius: var(--radius-sm);
     color: white;
-    font-size: 0.75rem;
-    font-weight: var(--font-weight-medium);
+    font-size: 0.6875rem;
+    font-weight: var(--font-weight-normal);
     white-space: nowrap;
     opacity: 0;
     visibility: hidden;
@@ -320,8 +303,8 @@ model-viewer:focus-visible {
     top: 100%;
     left: 50%;
     transform: translateX(-50%);
-    border: 6px solid transparent;
-    border-top-color: var(--color-neutral-800);
+    border: 5px solid transparent;
+    border-top-color: var(--color-black);
 }
 
 /* ----- Error State ----- */
@@ -332,40 +315,55 @@ model-viewer:focus-visible {
     transform: translate(-50%, -50%);
     text-align: center;
     padding: var(--space-8);
+    color: white;
 }
 
 .viewer-error-icon {
-    width: 64px;
-    height: 64px;
+    width: 48px;
+    height: 48px;
     margin: 0 auto var(--space-4);
-    color: var(--color-error);
+    color: white;
+    opacity: 0.8;
 }
 
 .viewer-error h3 {
-    font-size: 1.25rem;
-    font-weight: var(--font-weight-semibold);
-    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: var(--font-weight-medium);
+    color: white;
     margin-bottom: var(--space-2);
 }
 
 .viewer-error p {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.8);
 }
 
 /* ----- Responsive Adjustments ----- */
+
+/* Tablet (iPad) */
+@media (max-width: 1024px) {
+    .viewer-card {
+        min-height: 450px;
+    }
+
+    model-viewer {
+        min-height: 450px;
+    }
+}
+
+/* Mobile (iPhone) */
 @media (max-width: 768px) {
     .viewer-section {
         min-height: 300px;
     }
 
     .viewer-card {
-        min-height: 350px;
+        min-height: 380px;
         border-radius: var(--radius-lg);
     }
 
     model-viewer {
-        min-height: 350px;
+        min-height: 380px;
     }
 
     .ar-button {
@@ -375,8 +373,8 @@ model-viewer:focus-visible {
     }
 
     .ar-icon {
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
     }
 
     .viewer-controls {
@@ -385,36 +383,51 @@ model-viewer:focus-visible {
     }
 
     .control-btn {
-        width: 40px;
-        height: 40px;
+        width: 36px;
+        height: 36px;
     }
 
     .control-btn svg {
-        width: 18px;
-        height: 18px;
+        width: 16px;
+        height: 16px;
     }
 }
 
-@media (max-width: 480px) {
+/* Small Mobile (iPhone SE) */
+@media (max-width: 375px) {
     .viewer-card {
-        min-height: 300px;
+        min-height: 320px;
     }
 
     model-viewer {
-        min-height: 300px;
+        min-height: 320px;
     }
 
     .ar-button {
         padding: var(--space-3) var(--space-5);
         font-size: 0.8125rem;
+        gap: var(--space-2);
+    }
+}
+
+/* Landscape mode for mobile */
+@media (max-width: 896px) and (orientation: landscape) {
+    .viewer-section {
+        min-height: 250px;
     }
 
-    .ar-button span {
-        display: none;
+    .viewer-card {
+        min-height: 280px;
     }
 
-    .ar-button::after {
-        content: 'View in AR';
+    model-viewer {
+        min-height: 280px;
+    }
+
+    .ar-button {
+        bottom: var(--space-3);
+        padding: var(--space-2) var(--space-5);
+        font-size: 0.8125rem;
     }
 }
 
@@ -452,11 +465,10 @@ model-viewer:focus-visible {
     display: none;
     align-items: center;
     justify-content: center;
-    background: rgba(15, 23, 42, 0.95);
-    border: 3px dashed var(--color-primary-500);
+    background: rgba(0, 0, 0, 0.85);
+    border: 2px dashed rgba(255, 255, 255, 0.5);
     border-radius: var(--radius-xl);
     z-index: 50;
-    backdrop-filter: var(--blur-lg);
 }
 
 .drop-overlay.active {
@@ -465,60 +477,58 @@ model-viewer:focus-visible {
 
 .drop-content {
     text-align: center;
-    color: var(--text-primary);
-    animation: dropBounce 0.3s ease-out;
+    color: white;
+    animation: dropFadeIn 0.2s ease-out;
 }
 
-@keyframes dropBounce {
+@keyframes dropFadeIn {
     0% {
-        transform: scale(0.9);
         opacity: 0;
+        transform: translateY(-10px);
     }
 
     100% {
-        transform: scale(1);
         opacity: 1;
+        transform: translateY(0);
     }
 }
 
 .drop-content svg {
-    width: 64px;
-    height: 64px;
-    color: var(--color-primary-400);
+    width: 48px;
+    height: 48px;
+    color: white;
     margin-bottom: var(--space-4);
+    opacity: 0.8;
 }
 
 .drop-content h3 {
-    font-size: 1.5rem;
-    font-weight: var(--font-weight-semibold);
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-medium);
     margin-bottom: var(--space-2);
 }
 
 .drop-content p {
-    font-size: 0.875rem;
-    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.7);
 }
 
 /* Upload button highlight */
 .control-btn#uploadBtn:hover {
-    background: var(--color-primary-600);
-    border-color: var(--color-primary-500);
+    background: var(--color-black);
     color: white;
 }
 
 /* File info toast */
 .file-toast {
     position: absolute;
-    bottom: calc(var(--space-6) + 60px);
+    bottom: calc(var(--space-6) + 56px);
     left: 50%;
     transform: translateX(-50%);
-    padding: var(--space-3) var(--space-5);
-    background: var(--bg-glass);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: var(--space-2) var(--space-4);
+    background: rgba(0, 0, 0, 0.8);
     border-radius: var(--radius-full);
-    color: var(--text-primary);
-    font-size: 0.875rem;
-    backdrop-filter: var(--blur-md);
+    color: white;
+    font-size: 0.75rem;
     z-index: 20;
     opacity: 0;
     transition: opacity var(--transition-base);
@@ -527,4 +537,16 @@ model-viewer:focus-visible {
 
 .file-toast.show {
     opacity: 1;
+}
+
+/* Safe area for notched iPhones in fullscreen */
+@supports (padding: env(safe-area-inset-bottom)) {
+    .viewer-card.fullscreen .ar-button {
+        bottom: calc(var(--space-10) + env(safe-area-inset-bottom));
+    }
+
+    .viewer-card.fullscreen .viewer-controls {
+        top: calc(var(--space-6) + env(safe-area-inset-top));
+        right: calc(var(--space-6) + env(safe-area-inset-right));
+    }
 }
